@@ -1,0 +1,16 @@
+
+# Binaries
+/server
+/bin/
+# Go build cache
+/pkg/
+# Editor
+.DS_Store
+.idea/
+.vscode/
+# Generated media
+/storage/renders/*
+/storage/uploads/*
+# Logs and temp
+/tmp/
+*.log

@@ -1,0 +1,13 @@
+
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,sans-serif;max-width:920px;margin:24px auto;padding:0 16px;direction:rtl;text-align:right}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.box{border:1px solid #ddd;border-radius:8px;padding:12px;margin:12px 0}
+label{display:block;margin:8px 0 4px}
+input,textarea,select,button{padding:8px;border:1px solid #bbb;border-radius:6px}
+input,textarea,select{width:100%}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.muted{color:#666}
+img{max-width:100%;border:1px solid #eee;border-radius:6px;margin-top:8px}
+footer{margin:24px 0;color:#888;font-size:.9rem}
+.pill{padding:4px 8px;border:1px solid #888;border-radius:999px;font-size:.85rem}
+nav a{margin-left:8px}

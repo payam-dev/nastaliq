@@ -1,0 +1,32 @@
+
+<!doctype html>
+<html lang="fa" dir="rtl">
+<meta charset="utf-8">
+<title>گالری رندرها</title>
+<link rel="stylesheet" href="/web/style.css">
+<header>
+  <h1>گالری</h1>
+  <nav>
+    <a class="pill" href="/web/index.html">خانه</a>
+  </nav>
+</header>
+<div id="list"></div>
+<script>
+async function load(){
+  const res = await fetch('/api/renders?limit=50');
+  const data = await res.json();
+  const c = document.getElementById('list');
+  c.innerHTML = '';
+  data.forEach(r=>{
+    const el = document.createElement('div');
+    el.className = 'box';
+    el.innerHTML = '<div class="muted">'+r.created_at+'</div>'+
+                   '<div><b>متن:</b> '+(r.text||'')+'</div>'+
+                   '<div><a target="_blank" href="'+r.url+'">'+r.filename+'</a></div>'+
+                   (r.format==='svg' ? '<object data="'+r.url+'" type="image/svg+xml"></object>' : '<img src="'+r.url+'">');
+    c.appendChild(el);
+  });
+}
+load();
+</script>
+</html>

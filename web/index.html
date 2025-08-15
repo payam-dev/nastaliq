@@ -1,0 +1,55 @@
+
+<!doctype html>
+<html lang="fa" dir="rtl">
+<meta charset="utf-8">
+<title>نستعلیق آنلاین (لوکال)</title>
+<link rel="stylesheet" href="/web/style.css">
+<header>
+  <h1>رندر نستعلیق (Go)</h1>
+  <nav>
+    <a class="pill" href="/web/gallery.html">گالری</a>
+    <a class="pill" href="/web/stylize.html">افکت تصویر</a>
+    <a class="pill" href="/api/health" target="_blank">Health</a>
+  </nav>
+</header>
+<div class="box">
+  <label>متن</label>
+  <textarea id="txt" rows="3">سلام دنیا</textarea>
+  <div class="row">
+    <div><label>اندازه فونت (pt)</label><input id="size" type="number" value="72"></div>
+    <div><label>عرض کادر (میلی‌متر، ۰=اتومات)</label><input id="width" type="number" value="0"></div>
+    <div><label>Padding (میلی‌متر)</label><input id="pad" type="number" value="12"></div>
+    <div><label>رنگ متن</label><input id="color" value="#111111"></div>
+    <div><label>پس‌زمینه (خالی=شفاف)</label><input id="bg" value=""></div>
+    <div><label>فرمت</label><select id="fmt"><option>png</option><option>svg</option></select></div>
+  </div>
+  <button id="go">رندر و ذخیره</button>
+  <div id="out" class="muted">پیش‌نمایش خروجی اینجا ظاهر می‌شود…</div>
+</div>
+<footer>فونت را داخل <code>assets/fonts</code> بگذارید و سپس برنامه را اجرا کنید.</footer>
+<script>
+const $ = id=>document.getElementById(id);
+document.getElementById('go').onclick = async () => {
+  const body = {
+    text: $('txt').value,
+    sizePt: +$('size').value||72,
+    widthMM: +$('width').value||0,
+    paddingMM: +$('pad').value||12,
+    color: $('color').value,
+    bg: $('bg').value,
+    format: $('fmt').value,
+    save: true
+  };
+  const res = await fetch('/api/nastaliq',{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body: JSON.stringify(body)
+  });
+  if(!res.ok){ $('out').innerText = 'خطا: '+await res.text(); return; }
+  const meta = await res.json();
+  $('out').innerHTML = '<p>فایل: <a target="_blank" href="'+meta.url+'">'+meta.filename+'</a></p>' +
+                       (meta.format==='svg' ? '<object data="'+meta.url+'" type="image/svg+xml"></object>' :
+                        '<img src="'+meta.url+'">');
+};
+</script>
+</html>

@@ -1,0 +1,37 @@
+
+<!doctype html>
+<html lang="fa" dir="rtl">
+<meta charset="utf-8">
+<title>افکت تصویر</title>
+<link rel="stylesheet" href="/web/style.css">
+<header>
+  <h1>افکت تصویر (تقریبی کارتون)</h1>
+  <nav>
+    <a class="pill" href="/web/index.html">خانه</a>
+  </nav>
+</header>
+<div class="box">
+  <input type="file" id="file">
+  <div class="row">
+    <div><label>Posterize levels</label><input id="levels" type="number" value="6"></div>
+    <div><label>Edge threshold</label><input id="th" type="number" value="40"></div>
+  </div>
+  <button id="go">اعمال افکت</button>
+  <div id="out" class="muted"></div>
+</div>
+<script>
+const $ = id=>document.getElementById(id);
+$('go').onclick = async () => {
+  const fd = new FormData();
+  const f = $('file').files[0];
+  if(!f){ $('out').innerText='اول فایل انتخاب کن.'; return; }
+  fd.append('file', f);
+  fd.append('levels', $('levels').value);
+  fd.append('threshold', $('th').value);
+  const res = await fetch('/api/stylize', { method:'POST', body: fd });
+  if(!res.ok){ $('out').innerText = 'خطا: '+await res.text(); return; }
+  const j = await res.json();
+  $('out').innerHTML = '<p><a target="_blank" href="'+j.url+'">'+j.filename+'</a></p><img src="'+j.url+'">';
+};
+</script>
+</html>
